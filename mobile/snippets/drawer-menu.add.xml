@@ -1,0 +1,2 @@
+<!-- Agregar en el menú del side drawer -->
+<Label text="Búsqueda" nsRouterLink="/busqueda" class="drawer-item"></Label>

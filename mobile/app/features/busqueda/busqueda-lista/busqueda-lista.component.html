@@ -1,0 +1,39 @@
+<ActionBar title="Búsqueda"></ActionBar>
+
+<StackLayout class="page">
+
+  <!-- Formulario de búsqueda con two-way binding y validador personalizado -->
+  <StackLayout class="search-box">
+    <TextField [(ngModel)]="q" name="q" appMinimo3 hint="Buscar..." (textChange)="filtrar()" #qModel="ngModel"></TextField>
+    <Label *ngIf="q && q.trim().length < 3" class="error" text="Mínimo 3 caracteres"></Label>
+  </StackLayout>
+
+  <!-- Pull to refresh que envuelve el ListView -->
+  <PullToRefresh (refresh)="onRefresh($event)">
+
+    <ListView [items]="resultados" (itemTap)="onItemTap($event)">
+      <ng-template let-item="item">
+        <FlexboxLayout class="card" flexDirection="row" alignItems="center" justifyContent="space-between">
+          
+          <FlexboxLayout class="info" flexDirection="column">
+            <Label class="title" [text]="item.nombre"></Label>
+            <Label class="meta" [text]="'L. ' + item.precio + ' · ' + (item.categoria || 'Sin categoría')"></Label>
+          </FlexboxLayout>
+
+          <FlexboxLayout flexDirection="row" alignItems="center">
+
+            <!-- Botón para cambiar categoría (ACTION DIALOG) -->
+            <Label class="btn chip" text="Categoría" (tap)="cambiarCategoria(item)" (tap)="animarIcono($event)"></Label>
+
+            <!-- Ícono con gesto (longPress) para favorito -->
+            <Label class="icon" [class.fav]="item.favorito"
+                   text="★" (longPress)="marcarFavorito(item)" (tap)="animarIcono($event)"></Label>
+
+          </FlexboxLayout>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+
+  </PullToRefresh>
+
+</StackLayout>

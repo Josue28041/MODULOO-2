@@ -1,0 +1,6 @@
+<ActionBar [title]="item ? item.nombre : 'Detalle'"></ActionBar>
+<StackLayout class="page">
+  <Label *ngIf="item" class="title" [text]="item.nombre"></Label>
+  <Label *ngIf="item" class="meta" [text]="'Precio: L. ' + item.precio"></Label>
+  <Label *ngIf="item" class="meta" [text]="'Categoría: ' + (item.categoria || 'Sin categoría')"></Label>
+</StackLayout>
